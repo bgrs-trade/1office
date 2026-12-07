@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ONE OFFICE — የቤኒሻንጉል ጉሙዝ ክልል መንግስት ከተማ እና መሰረተ ልማት ቢሮ</title>
+  <meta name="description" content="ONE OFFICE Digital Workplace - Benishangul-Gumuz Regional State Urban and Infrastructure Development Bureau" />
+  <link rel="icon" type="image/png" href="https://tse3.mm.bing.net/th/id/OIP.vZoExCnBcfBWQRNrxksXlwHaHR?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" />
+  <link rel="manifest" href="manifest.json" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body class="bg-white text-slate-900 antialiased selection:bg-blue-900 selection:text-white">
+
+  <!-- Toast Notification -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================== 1. AUTH PORTAL (WHITE & INSTITUTIONAL) ==================== -->
+  <section id="auth-portal" class="min-h-screen bg-white flex flex-col justify-between relative overflow-x-hidden">
+    <!-- Subtle Top Institutional Accent -->
+    <div class="h-1.5 w-full bg-gradient-to-r from-[#1E3A8A] via-[#D97706] to-[#059669]"></div>
+
+    <!-- Top Bar -->
+    <header class="w-full max-w-6xl mx-auto px-6 py-4 flex items-center justify-between border-b border-slate-100">
+      <div class="flex items-center gap-3">
+        <img src="https://tse3.mm.bing.net/th/id/OIP.vZoExCnBcfBWQRNrxksXlwHaHR?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="BGRS Bureau Logo" class="w-11 h-11 rounded-xl object-contain bg-white border border-slate-200 p-1 shadow-xs" />
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-[#1E3A8A]">Benishangul-Gumuz Regional State</p>
+          <h1 class="text-sm sm:text-base font-extrabold text-slate-900">የከተማ እና መሰረተ ልማት ቢሮ • ONE OFFICE</h1>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Paperless Digital Workplace
+        </span>
+      </div>
+    </header>
+
+    <!-- Centered Single-Card Portal -->
+    <main class="flex-1 flex items-center justify-center px-4 py-8 bg-white">
+      <div class="w-full max-w-md bg-white rounded-3xl border border-slate-200/90 shadow-[0_20px_60px_-15px_rgba(15,23,42,0.12)] p-7 sm:p-8 relative">
+        <!-- Orbital Animated Logo -->
+        <div class="flex flex-col items-center text-center mb-6">
+          <div class="relative w-24 h-24 flex items-center justify-center mb-3">
+            <div class="absolute inset-0 rounded-full border-2 border-dashed border-[#D97706]/50 animate-spin-slow"></div>
+            <div class="absolute inset-1.5 rounded-full border border-[#1E3A8A]/25 animate-reverse-spin"></div>
+            <div class="w-16 h-16 rounded-2xl bg-white shadow-md border border-slate-100 flex items-center justify-center p-2 z-10">
+              <img src="https://tse3.mm.bing.net/th/id/OIP.vZoExCnBcfBWQRNrxksXlwHaHR?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Bureau Emblem" class="w-full h-full object-contain" />
+            </div>
+          </div>
+          <span class="px-3 py-0.5 rounded-full bg-blue-50 text-[#1E3A8A] text-[11px] font-bold tracking-wider uppercase border border-blue-100">ONE OFFICE ERP PORTAL</span>
+          <h2 class="text-xl font-extrabold text-slate-900 mt-2">የቢሮው ዲጂታል የስራ መድረክ</h2>
+          <p class="text-xs text-slate-500 mt-0.5">ይግቡ ወይም አዲስ ሰራተኛ ከሆኑ ይመዝገቡ</p>
+        </div>
+
+        <!-- Sliding Pill Tabs -->
+        <div class="relative grid grid-cols-2 bg-slate-100 p-1 rounded-xl mb-6 border border-slate-200/70">
+          <div id="auth-tab-pill" class="absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] bg-white rounded-lg shadow-xs border border-slate-200/80 transition-transform duration-300 ease-out"></div>
+          <button type="button" id="tab-signin" onclick="switchAuthTab('signin')" class="relative z-10 py-2 text-xs sm:text-sm font-bold text-[#1E3A8A] transition-colors">
+            ይግቡ (Sign In)
+          </button>
+          <button type="button" id="tab-register" onclick="switchAuthTab('register')" class="relative z-10 py-2 text-xs sm:text-sm font-bold text-slate-500 hover:text-slate-800 transition-colors">
+            ይመዝገቡ (Register)
+          </button>
+        </div>
+
+        <!-- Alert / Feedback Box -->
+        <div id="auth-alert" class="hidden mb-4 p-3.5 rounded-xl text-xs font-medium border"></div>
+
+        <!-- SIGN IN FORM -->
+        <form id="signin-form" onsubmit="handleSignIn(event)" novalidate class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">ኢሜይል፣ ስልክ ቁጥር ወይም ሙሉ ስም</label>
+            <input type="text" id="login-identifier" placeholder="ምሳሌ፡ admin@bgrs.gov.et" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:bg-white focus:outline-none focus:border-[#1E3A8A] focus:ring-3 focus:ring-blue-500/15 transition" />
+          </div>
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label class="block text-xs font-bold text-slate-700">የይለፍ ቃል (Password)</label>
+              <span class="text-[11px] text-slate-400">Admin approval required for new staff</span>
+            </div>
+            <div class="relative">
+              <input type="password" id="login-password" placeholder="••••••••" class="w-full px-3.5 py-2.5 pr-10 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:bg-white focus:outline-none focus:border-[#1E3A8A] focus:ring-3 focus:ring-blue-500/15 transition" />
+              <button type="button" onclick="togglePasswordVisibility('login-password')" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 text-xs font-bold">👁</button>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-[#1E3A8A] to-[#1D4ED8] hover:from-[#172554] hover:to-[#1E40AF] text-white font-bold text-sm shadow-md shadow-blue-900/15 transition transform active:scale-[0.99] cursor-pointer">
+            ወደ ሲስተሙ ይግቡ (Sign In) →
+          </button>
+        </form>
+
+        <!-- REGISTER FORM -->
+        <form id="register-form" onsubmit="handleRegister(event)" novalidate class="hidden space-y-3.5">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">ሙሉ ስም (Full Name) *</label>
+            <input type="text" id="reg-name" placeholder="አቶ/ወ/ሮ ሙሉ ስም" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 focus:bg-white focus:outline-none focus:border-[#1E3A8A]" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">ኢሜይል (Email) *</label>
+              <input type="email" id="reg-email" placeholder="name@bgrs.gov.et" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 focus:bg-white focus:outline-none focus:border-[#1E3A8A]" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">ስልክ ቁጥር (Phone) *</label>
+              <input type="tel" id="reg-phone" placeholder="0911..." class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 focus:bg-white focus:outline-none focus:border-[#1E3A8A]" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">የስራ ክፍል / ዳይሬክቶሬት (Directorate) *</label>
+            <select id="reg-directorate" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 focus:bg-white focus:outline-none focus:border-[#1E3A8A]"></select>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">የስራ መደብ (Job Title) *</label>
+              <input type="text" id="reg-title" placeholder="ምሳሌ፡ ሲኒየር መሃንዲስ" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 focus:bg-white focus:outline-none focus:border-[#1E3A8A]" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">የይለፍ ቃል (Password) *</label>
+              <input type="password" id="reg-password" oninput="updatePasswordStrength(this.value)" placeholder="ቢያንስ 6 ፊደል/ቁጥር" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 focus:bg-white focus:outline-none focus:border-[#1E3A8A]" />
+            </div>
+          </div>
+          <div class="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
+            <div id="reg-strength-bar" class="h-full w-0 bg-emerald-500 transition-all duration-300"></div>
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-[#059669] to-[#047857] hover:from-[#047857] hover:to-[#065F46] text-white font-bold text-sm shadow-md shadow-emerald-900/15 transition cursor-pointer">
+            ምዝገባ ላክ (Submit Registration)
+          </button>
+        </form>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full py-4 text-center text-xs text-slate-400 border-t border-slate-100 bg-white">
+      © 2019 ዓ.ም / 2026 • የቤኒሻንጉል ጉሙዝ ክልል መንግስት ከተማ እና መሰረተ ልማት ቢሮ — ONE OFFICE Digital Workplace
+    </footer>
+  </section>
+
+  <!-- ==================== 2. MAIN WORKSPACE ==================== -->
+  <div id="app-shell" class="hidden min-h-screen bg-slate-50/70 flex flex-col">
+    <!-- Top Header -->
+    <header class="sticky top-0 z-40 h-16 bg-white border-b border-slate-200 px-4 lg:px-6 flex items-center justify-between gap-4 shadow-2xs">
+      <div class="flex items-center gap-3">
+        <button onclick="toggleSidebar()" title="Toggle Navigation" class="p-2 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition">
+          ☰
+        </button>
+        <img src="https://tse3.mm.bing.net/th/id/OIP.vZoExCnBcfBWQRNrxksXlwHaHR?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Logo" class="w-9 h-9 rounded-lg object-contain border border-slate-200 p-0.5 bg-white" />
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-extrabold text-sm sm:text-base text-[#1E3A8A] tracking-tight">ONE OFFICE</span>
+            <span class="hidden md:inline-block px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200 text-[10px] font-bold">BGRS URBAN & INFRASTRUCTURE BUREAU</span>
+          </div>
+          <p id="header-breadcrumb" class="text-[11px] text-slate-500">Executive Dashboard • ዋና ዳሽቦርድ</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <!-- Language Switcher -->
+        <button onclick="toggleLanguage()" id="lang-btn" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-700 transition">
+          አማ / EN
+        </button>
+
+        <!-- Notification Bell -->
+        <button onclick="openModule('tasks')" class="relative p-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-600">
+          🔔
+          <span id="notif-badge" class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-rose-600 text-white text-[10px] font-bold flex items-center justify-center">3</span>
+        </button>
+
+        <!-- Current User Pill -->
+        <div onclick="openModule('settings')" class="flex items-center gap-2.5 pl-2 pr-3 py-1 rounded-xl border border-slate-200 bg-slate-50/80 hover:bg-slate-100 cursor-pointer transition">
+          <div id="topbar-avatar" class="w-8 h-8 rounded-lg bg-[#1E3A8A] text-white font-bold text-xs flex items-center justify-center">AD</div>
+          <div class="hidden sm:block text-left">
+            <p id="topbar-name" class="text-xs font-bold text-slate-900 leading-tight">System Admin</p>
+            <p id="topbar-role" class="text-[10px] font-semibold text-emerald-700 leading-tight">SUPER ADMIN</p>
+          </div>
+        </div>
+
+        <button onclick="logoutUser()" title="Sign Out" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition">
+          ውጣ
+        </button>
+      </div>
+    </header>
+
+    <!-- Workspace Body -->
+    <div class="flex-1 flex relative">
+      <!-- Narrow Collapsible Accordion Sidebar -->
+      <aside id="sidebar" class="w-[235px] shrink-0 bg-white border-r border-slate-200 flex flex-col justify-between transition-all duration-200 select-none">
+        <div class="p-2.5 overflow-y-auto max-h-[calc(100vh-4rem)]">
+          <div class="flex items-center justify-between px-2 py-1.5 mb-1.5 border-b border-slate-100">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">ሞጁሎች (Modules)</span>
+            <div class="flex gap-1">
+              <button onclick="expandAllModules(true)" class="text-[10px] font-bold text-[#1E3A8A] hover:underline px-1">+ክፈት</button>
+              <button onclick="expandAllModules(false)" class="text-[10px] font-bold text-slate-400 hover:underline px-1">−ዝጋ</button>
+            </div>
+          </div>
+          <nav id="accordion-nav" class="space-y-1"></nav>
+        </div>
+      </aside>
+
+      <!-- Wide Main Workspace -->
+      <main id="main-content" class="flex-1 w-full max-w-none p-4 sm:p-6 overflow-x-hidden"></main>
+    </div>
+  </div>
+
+  <!-- ==================== 3. MODALS ==================== -->
+  <!-- Compose Letter Modal -->
+  <div id="letter-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-2xl max-h-[92vh] overflow-y-auto p-6">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+        <div>
+          <h3 class="text-lg font-extrabold text-slate-900">አዲስ ወጪ / ገቢ ደብዳቤ ላክ</h3>
+          <p id="auto-letter-ref" class="text-xs font-mono font-bold text-[#1E3A8A] mt-0.5">ቁጥር፡ ቢ/ጉ/ክ/መ/ከ/መ/ል/0712/2019</p>
+        </div>
+        <button onclick="closeModal('letter-modal')" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold">✕</button>
+      </div>
+
+      <form onsubmit="submitCorrespondence(event)" class="space-y-4 mt-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">የደብዳቤ አይነት *</label>
+            <select id="letter-type" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold">
+              <option value="Outgoing">ወጪ ደብዳቤ (Outgoing)</option>
+              <option value="Incoming">ገቢ ደብዳቤ (Incoming)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">ተቀባይ አካል (Recipient) *</label>
+            <select id="letter-recipient" required class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold"></select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">ጉዳዩ (Subject) *</label>
+          <input type="text" id="letter-subject" required placeholder="የደብዳቤውን ርዕስ ይጻፉ..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:bg-white focus:border-[#1E3A8A] outline-none" />
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label class="block text-xs font-bold text-slate-700">የደብዳቤው ዝርዝር ይዘት / ዋና አካል (Body of the Letter) *</label>
+            <div class="flex gap-1.5">
+              <button type="button" onclick="insertLetterTemplate('am')" class="px-2 py-0.5 rounded bg-blue-50 text-[#1E3A8A] text-[11px] font-bold hover:bg-blue-100">+ መደበኛ አማርኛ</button>
+              <button type="button" onclick="insertLetterTemplate('en')" class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-bold hover:bg-slate-200">+ Official English</button>
+            </div>
+          </div>
+          <textarea id="letter-body" rows="5" required placeholder="የደብዳቤውን ሙሉ ዝርዝር እዚህ ይጻፉ..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:bg-white focus:border-[#1E3A8A] outline-none"></textarea>
+        </div>
+
+        <!-- Transparent Official Bureau Seal Preview & Toggle -->
+        <div class="p-3.5 rounded-xl bg-indigo-50/60 border border-indigo-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <div id="compose-seal-preview" class="w-16 h-16 shrink-0 flex items-center justify-center"></div>
+            <div>
+              <p class="text-xs font-extrabold text-indigo-950">የቢሮው ይፋዊ ዲጂታል ማህተም (Transparent Official Seal)</p>
+              <p class="text-[11px] text-indigo-700">የቤኒሻንጉል ጉሙዝ ክልላዊ መንግስት ከተማና መሠረተ ልማት ቢሮ</p>
+              <label class="inline-flex items-center gap-2 mt-1.5 cursor-pointer">
+                <input type="checkbox" id="letter-stamp-toggle" checked class="rounded text-indigo-700" />
+                <span class="text-xs font-bold text-slate-700">ማህተምና ዲጂታል ፊርማ ይታተምበት</span>
+              </label>
+            </div>
+          </div>
+          <div class="w-full sm:w-auto">
+            <label class="block text-xs font-bold text-slate-700 mb-1">ፋይል / Scan አያይዝ (PDF/Word)</label>
+            <input type="file" id="letter-file" class="text-xs text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-amber-500 file:text-white hover:file:bg-amber-600" />
+          </div>
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-xl bg-[#059669] hover:bg-[#047857] text-white font-bold text-sm shadow-md transition cursor-pointer">
+          በዲጂታል ፊርማ እና ማህተም ላክ ✓
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Letter Reader Modal -->
+  <div id="letter-reader-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-2xl max-h-[92vh] overflow-y-auto p-6 sm:p-8">
+      <div class="flex justify-between items-start border-b-2 border-slate-900 pb-4 mb-5">
+        <div class="flex items-center gap-3">
+          <img src="https://tse3.mm.bing.net/th/id/OIP.vZoExCnBcfBWQRNrxksXlwHaHR?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Seal" class="w-14 h-14 object-contain" />
+          <div>
+            <p class="text-xs font-extrabold text-slate-800">የቤኒሻንጉል ጉሙዝ ክልላዊ መንግስት</p>
+            <p class="text-sm font-black text-[#1E3A8A]">የከተማ እና መሰረተ ልማት ቢሮ</p>
+            <p class="text-[11px] font-semibold text-slate-500">Benishangul-Gumuz Regional State Urban & Infrastructure Bureau</p>
+          </div>
+        </div>
+        <button onclick="closeModal('letter-reader-modal')" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold">✕</button>
+      </div>
+      <div id="letter-reader-content"></div>
+    </div>
+  </div>
+
+  <!-- Generic Operations Pop-up Modal (Leave, Assets/Fleet, Service Desk, Audit Log) -->
+  <div id="ops-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-xl max-h-[90vh] overflow-y-auto p-6">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
+        <h3 id="ops-modal-title" class="text-base font-extrabold text-slate-900">Module Action</h3>
+        <button onclick="closeModal('ops-modal')" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold">✕</button>
+      </div>
+      <div id="ops-modal-body"></div>
+    </div>
+  </div>
+
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/magnetic.js"></script>
+</body>
+</html>

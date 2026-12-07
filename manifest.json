@@ -1,0 +1,8 @@
+{
+  "name": "ONE OFFICE — BGRS Urban & Infrastructure Bureau",
+  "short_name": "ONE OFFICE",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1E3A8A"
+}
